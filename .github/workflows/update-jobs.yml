@@ -2,7 +2,6 @@ name: Update Jobs Automatically
 
 on:
 schedule:
-# Runs every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
 - cron: "0 */6 * * *"
 workflow_dispatch:
 
@@ -13,20 +12,9 @@ jobs:
 fetch-and-commit:
 runs-on: ubuntu-latest
 steps:
-- name: Checkout repository
-uses: actions/checkout@v4
-
-  - name: Set up Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: "3.11"
-
-  - name: Fetch latest jobs into jobs.json
-    run: python scripts/fetch_jobs.py
-
-  - name: Commit and push updated jobs.json
-    run: |
-      git config --global user.name "NoUnemployment Bot"
-      git config --global user.email "actions@github.com"
-      git add jobs.json
-      git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update jobs.json" && git push)
+- uses: actions/checkout@v4
+- uses: actions/setup-python@v5
+with:
+python-version: "3.11"
+- run: python scripts/fetch_jobs.py
+- run: git config user.name "NoUnemployment Bot" && git config user.email "actions@github.com" && git add jobs.json && (git diff --staged --quiet || (git commit -m "auto-update jobs.json" && git push))
