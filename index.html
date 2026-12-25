@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NoUnemployment — Opportunity for Everyone</title>
+  <meta name="description" content="Explore jobs open to candidates in India. Search and apply for free." />
+  <meta name="theme-color" content="#0B1F3A" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-900: #0F172A;
+
+      --blue-deep: #0B1B2E;
+      --blue-mid: #0F294A;
+      --green-forest: #047857;
+      --green-dark: #066B52;
+      --green-emerald: #059669;
+      --green-mint: #34D399;
+      --green-50: #ECFDF5;
+      --green-100: #D1FAE5;
+      --green-200: #A7F3D0;
+
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(11, 27, 46, 0.14);
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: all 0.18s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* TOP STICKY WHITE NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #0B1B2E;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 21px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-dot {
+      position: absolute;
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #008A68;
+      right: 6px;
+      bottom: 7px;
+    }
+    .brand-name {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .brand-name .no-part { color: #0B1B2E; }
+    .brand-name .unemp-part { color: #047A5E; }
+    .brand-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #7B8A9C;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Compact spacing for right-side nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-left: auto;
+      flex-wrap: nowrap;
+    }
+    .nav-btn, .nav-ext {
+      border: none;
+      background: transparent;
+      color: var(--slate-700);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 4px 2px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn:hover, .nav-ext:hover { color: var(--green-emerald); }
+    .nav-btn.active { color: var(--green-dark); font-weight: 800; }
+    .nav-ext { color: var(--blue-deep); font-weight: 700; }
+
+    /* QUICK FILTER DROPDOWN PILLS */
+    .q-select {
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+    .q-select:hover, .q-select:focus { border-color: var(--green-dark); color: var(--green-forest); }
+    .walkin-subbar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: -8px 0 18px;
+      padding: 10px 14px;
+      background: var(--green-50);
+      border: 1px solid var(--green-200);
+      border-radius: 12px;
+    }
+    .walkin-subbar.open { display: flex; }
+    .walkin-subbar-label { font-size: 12px; font-weight: 800; color: var(--green-forest); margin-right: 4px; }
+    .w-loc-chip {
+      border: 1px solid var(--green-200);
+      background: var(--white);
+      color: var(--green-forest);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .w-loc-chip.active { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 20px 20px 64px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* HERO BANNER */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 82% 45%, #12483F 0%, var(--blue-mid) 44%, var(--blue-deep) 100%);
+      padding: 36px 36px 34px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    .radar-svg {
+      position: absolute;
+      right: -70px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 560px;
+      height: 560px;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    .hero-left { position: relative; z-index: 2; }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--green-mint);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-mint); }
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .hero h1 span.mint { color: var(--green-mint); }
+    .hero-sub { font-size: 15px; color: rgba(241, 245, 249, 0.86); margin-bottom: 24px; max-width: 540px; }
+
+    .search-pill {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 7px 7px 7px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1px 0.9fr auto;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      max-width: 680px;
+    }
+    .search-col { display: flex; flex-direction: column; padding: 4px 2px; min-width: 0; }
+    .search-micro { font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--slate-500); text-transform: uppercase; }
+    .search-input { border: none; outline: none; background: transparent; font-size: 13.5px; color: var(--slate-900); font-weight: 500; width: 100%; }
+    .search-input::placeholder { color: var(--slate-400); }
+    .search-divider { width: 1px; height: 30px; background: var(--slate-200); }
+    .btn-search {
+      border: none;
+      background: var(--green-dark);
+      color: var(--white);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-search:hover { background: var(--green-forest); }
+
+    /* FLOATING GLASS CARDS */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+    .float-card {
+      background: rgba(15, 41, 74, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: var(--white);
+      width: 265px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    }
+    .fc-1 { transform: rotate(-5deg) translateX(8px); }
+    .fc-2 { transform: rotate(2.5deg) translateX(22px); }
+    .fc-3 { transform: rotate(-2deg) translateX(-18px); }
+    .fc-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .fc-bar { height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.28); }
+    .fc-bar.w-full { width: 92%; }
+    .fc-bar.w-half { width: 62%; }
+    .fc-row { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; font-weight: 700; }
+    .fc-icon { width: 24px; height: 24px; border-radius: 6px; color: var(--green-mint); display: grid; place-items: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+    .fc-sub { font-size: 12px; font-weight: 400; color: rgba(226, 232, 240, 0.80); margin-top: 2px; }
+
+    /* QUICK CHIPS */
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+    .q-chip {
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .q-chip:hover { border-color: var(--green-dark); color: var(--green-forest); }
+    .q-chip.active { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+    .q-chip.govt { background: var(--blue-deep); color: var(--white); border-color: var(--blue-deep); }
+    .q-chip.govt:hover { background: var(--blue-mid); color: var(--white); }
+
+    /* WORKSPACE */
+    .workspace { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--slate-100); }
+    .sidebar-title { font-size: 14.5px; font-weight: 800; color: var(--blue-deep); }
+    .reset-link { border: none; background: transparent; color: var(--green-dark); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .reset-link:hover { text-decoration: underline; }
+    .group-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+    .group-tab { border: 1px solid var(--slate-200); background: var(--slate-50); color: var(--slate-700); font-size: 11px; font-weight: 700; padding: 6px; border-radius: 8px; cursor: pointer; transition: var(--transition); text-align: center; }
+    .group-tab.active { background: var(--blue-deep); color: var(--white); border-color: var(--blue-deep); }
+    .filter-group { margin-bottom: 12px; }
+    .filter-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--slate-700); margin-bottom: 4px; }
+    .filter-select, .filter-input { width: 100%; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--slate-200); background: var(--white); color: var(--slate-900); font-size: 12.5px; outline: none; transition: var(--transition); }
+    .filter-select:focus, .filter-input:focus { border-color: var(--green-dark); box-shadow: 0 0 0 3px rgba(6, 107, 82, 0.12); }
+    .stay-safe { margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--green-50); border: 1px solid var(--green-200); font-size: 11.5px; color: var(--slate-700); line-height: 1.4; }
+    .stay-safe strong { display: block; color: var(--green-forest); margin-bottom: 2px; }
+
+    .panel-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--green-dark); text-transform: uppercase; }
+    .panel-title { font-size: 22px; font-weight: 800; color: var(--blue-deep); letter-spacing: -0.02em; }
+    .panel-sub { font-size: 12.5px; color: var(--slate-500); margin-top: 2px; }
+    .btn-outline { border: 1px solid var(--slate-200); background: var(--white); color: var(--slate-700); font-size: 12.5px; font-weight: 600; padding: 8px 13px; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    .btn-outline:hover { background: var(--slate-100); color: var(--slate-900); }
+    .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mobile-filter-btn { display: none; }
+
+    .active-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .a-chip { background: var(--blue-deep); color: var(--white); font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 6px; }
+    .a-chip button { border: none; background: transparent; color: var(--white); font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1; }
+
+    .table-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .jobs-table { width: 100%; border-collapse: collapse; }
+    .jobs-table thead th { text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--slate-500); text-transform: uppercase; padding: 12px 16px; background: var(--slate-50); border-bottom: 1px solid var(--slate-200); }
+    .jobs-table tbody tr { border-bottom: 1px solid var(--slate-100); transition: background 0.14s ease; }
+    .jobs-table tbody tr:last-child { border-bottom: none; }
+    .jobs-table tbody tr:hover { background: #F8FAFC; }
+    .jobs-table td { padding: 15px 16px; vertical-align: middle; font-size: 13px; }
+    .role-title { font-size: 14px; font-weight: 700; color: var(--blue-deep); margin-bottom: 3px; cursor: pointer; }
+    .role-title:hover { color: var(--green-dark); }
+    .company-line { font-size: 12px; color: var(--slate-500); margin-bottom: 5px; }
+    .cat-tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--slate-100); color: var(--slate-700); margin-right: 6px; }
+    .view-link { border: none; background: transparent; color: var(--green-dark); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+    .view-link:hover { text-decoration: underline; }
+    .loc-main { font-weight: 600; color: var(--slate-800); font-size: 12.5px; }
+    .loc-sub { font-size: 11.5px; color: var(--slate-500); }
+    .exp-main { font-weight: 700; color: var(--blue-deep); font-size: 12px; }
+    .match-sub { font-size: 11.5px; color: var(--green-dark); font-weight: 700; }
+    .elig-sub { font-size: 11px; color: var(--slate-500); }
+    .elig-sub.meets { color: var(--green-emerald); font-weight: 600; }
+    .btn-apply-direct { display: inline-flex; align-items: center; gap: 4px; padding: 8px 13px; border-radius: 8px; background: var(--green-dark); color: var(--white); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: var(--transition); }
+    .btn-apply-direct:hover { background: var(--green-forest); }
+    .btn-apply-ext { display: inline-flex; align-items: center; gap: 4px; padding: 8px 13px; border-radius: 8px; background: var(--green-50); border: 1px solid var(--green-200); color: var(--green-forest); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: var(--transition); }
+    .btn-apply-ext:hover { background: var(--green-100); }
+    .star-btn { border: none; background: transparent; font-size: 20px; color: var(--slate-400); cursor: pointer; padding: 4px; line-height: 1; transition: var(--transition); }
+    .star-btn:hover { color: var(--green-dark); transform: scale(1.1); }
+    .star-btn.saved { color: #F59E0B; }
+
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; }
+    .page-info { font-size: 12.5px; font-weight: 600; color: var(--slate-600); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .stat-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--slate-500); }
+    .stat-val { font-size: 30px; font-weight: 800; color: var(--blue-deep); margin-top: 4px; }
+    .card-panel { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+    .checklist label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--slate-700); margin-bottom: 8px; cursor: pointer; }
+
+    /* DRAWERS */
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(11, 27, 46, 0.5); backdrop-filter: blur(2px); display: none; justify-content: flex-end; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { width: 100%; max-width: 480px; height: 100%; background: var(--white); padding: 24px; overflow-y: auto; box-shadow: -10px 0 36px rgba(11, 27, 46, 0.2); display: flex; flex-direction: column; gap: 16px; animation: slideIn 0.2s ease; }
+    @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--slate-200); }
+    .close-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--slate-200); background: var(--white); color: var(--slate-700); font-size: 18px; cursor: pointer; flex-shrink: 0; }
+    .drawer-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px; padding: 14px; }
+    .drawer-box h4 { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate-500); margin-bottom: 8px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 9999px; background: var(--white); border: 1px solid var(--slate-200); color: var(--slate-700); }
+
+    #filterDrawerBg { align-items: flex-end; justify-content: center; }
+    #filterDrawerBg .drawer { max-width: 100%; height: auto; max-height: 85vh; border-radius: 20px 20px 0 0; animation: slideUp 0.22s ease; }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 120; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: var(--blue-deep); color: var(--white); padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md); }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+      .hero-right { display: none; }
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-filter-btn { display: inline-flex; }
+      .nav-inner { gap: 8px; overflow-x: auto; }
+      .nav-links { gap: 10px; }
+      .nav-btn, .nav-ext { font-size: 12px; }
+      .brand-name { font-size: 16px; }
+      .stats-grid, .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .search-pill { grid-template-columns: 1fr; padding: 10px; gap: 6px; }
+      .search-divider { width: 100%; height: 1px; }
+      .btn-search { width: 100%; justify-content: center; }
+      .jobs-table thead { display: none; }
+      .jobs-table, .jobs-table tbody, .jobs-table tr, .jobs-table td { display: block; width: 100%; }
+      .jobs-table tbody tr { padding: 14px 16px; position: relative; }
+      .jobs-table td { padding: 4px 0; border: none; }
+      .jobs-table td.col-save { position: absolute; top: 12px; right: 12px; width: auto; padding: 0; }
+      .jobs-table td.col-apply { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="switchView('jobs')">
+        <div class="brand-mark">N<span class="brand-dot" aria-hidden="true"></span></div>
+        <div>
+          <div class="brand-name"><span class="no-part">No</span><span class="unemp-part">Unemployment</span></div>
+          <div class="brand-tag">OPPORTUNITY FOR EVERYONE</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="jobs" onclick="switchView('jobs')">Jobs</button>
+        <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-view="profile" onclick="switchView('profile')">My profile</button>
+        <a class="nav-ext" href="https://getjob.unemploymentno.workers.dev/" target="_blank" rel="noopener">Govt Jobs ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="view-jobs" class="view-section active">
+      <div class="hero">
+        <svg class="radar-svg" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+          <circle cx="280" cy="280" r="90" stroke="rgba(52,211,153,0.28)" stroke-width="1"/>
+          <circle cx="280" cy="280" r="150" stroke="rgba(52,211,153,0.22)" stroke-width="1"/>
+          <circle cx="280" cy="280" r="210" stroke="rgba(52,211,153,0.16)" stroke-width="1"/>
+          <circle cx="280" cy="280" r="270" stroke="rgba(52,211,153,0.12)" stroke-width="1"/>
+        </svg>
+
+        <div class="hero-left">
+          <div class="hero-pill"><span class="hero-dot"></span> Free for every job seeker</div>
+          <h1>Your next opportunity<br />starts <span class="mint">here.</span></h1>
+          <p class="hero-sub">Explore jobs open to candidates in India. Search and apply for free.</p>
+
+          <div class="search-pill">
+            <div class="search-col">
+              <span class="search-micro">WHAT</span>
+              <input id="whatInput" class="search-input" type="text" placeholder="Job title, company or skills" oninput="resetAndRender()" />
+            </div>
+            <div class="search-divider" aria-hidden="true"></div>
+            <div class="search-col">
+              <span class="search-micro">WHERE</span>
+              <input id="whereInput" class="search-input" type="text" placeholder="City or state in India" oninput="resetAndRender()" />
+            </div>
+            <button class="btn-search" onclick="resetAndRender()">Search jobs ↗</button>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="float-card fc-1">
+            <div class="fc-row"><span>Opportunity</span><span style="margin-left:auto;color:var(--green-mint);">→</span></div>
+            <div class="fc-bars">
+              <div class="fc-bar w-full"></div>
+              <div class="fc-bar w-half"></div>
+            </div>
+          </div>
+          <div class="float-card fc-2">
+            <div class="fc-row">
+              <span class="fc-icon">✓</span>
+              <div><div>Free applications</div><div class="fc-sub">No application fees.</div></div>
+            </div>
+          </div>
+          <div class="float-card fc-3">
+            <div class="fc-row">
+              <span class="fc-icon">✳</span>
+              <div><div>Across industries</div><div class="fc-sub">One place to begin.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <select id="qExpSelect" class="q-select" aria-label="Experience" onchange="setQuickSelect('exp', this.value)">
+          <option value="">Experience: Any</option>
+          <option value="Fresher (0–1 yr)">Fresher (0–1 yr)</option>
+          <option value="1–3 yrs">1–3 yrs</option>
+          <option value="3–5 yrs">3–5 yrs</option>
+          <option value="5+ yrs">5+ yrs</option>
+        </select>
+
+        <button class="q-chip" data-quick="10th/12th Pass" onclick="toggleQuickChip(this)">10th/12th Pass</button>
+
+        <select id="qProfSelect" class="q-select" aria-label="Profession" onchange="setQuickSelect('profession', this.value)">
+          <option value="">Profession: Any</option>
+          <option value="IT">IT</option>
+          <option value="Non-IT">Non-IT</option>
+          <option value="Diploma">Diploma</option>
+          <option value="Nursing">Nursing</option>
+        </select>
+
+        <select id="qModeSelect" class="q-select" aria-label="Work Mode" onchange="setQuickSelect('mode', this.value)">
+          <option value="">Work Mode: Any</option>
+          <option value="Remote">Remote</option>
+          <option value="On-site">Office</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+
+        <button class="q-chip" data-quick="Walk-In Jobs" onclick="toggleWalkinPill(this)">Walk-in</button>
+        <button class="q-chip" data-quick="Internships" onclick="toggleQuickChip(this)">Internships</button>
+        <a class="q-chip govt" href="https://getjob.unemploymentno.workers.dev/" target="_blank" rel="noopener">Govt Jobs ↗</a>
+      </div>
+
+      <div class="walkin-subbar" id="walkinSubbar">
+        <span class="walkin-subbar-label">Walk-in Locations:</span>
+        <button class="w-loc-chip active" data-wloc="All" onclick="setWalkinCity(this)">All Walk-in Cities</button>
+        <button class="w-loc-chip" data-wloc="Bengaluru" onclick="setWalkinCity(this)">Bengaluru</button>
+        <button class="w-loc-chip" data-wloc="Hyderabad" onclick="setWalkinCity(this)">Hyderabad</button>
+        <button class="w-loc-chip" data-wloc="Chennai" onclick="setWalkinCity(this)">Chennai</button>
+        <button class="w-loc-chip" data-wloc="Pune" onclick="setWalkinCity(this)">Pune</button>
+        <button class="w-loc-chip" data-wloc="Mumbai" onclick="setWalkinCity(this)">Mumbai</button>
+        <button class="w-loc-chip" data-wloc="Delhi NCR" onclick="setWalkinCity(this)">Delhi NCR</button>
+      </div>
+
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Job filters">
+          <div class="sidebar-head">
+            <span class="sidebar-title">Filters</span>
+            <button class="reset-link" onclick="resetAllFilters()">Reset</button>
+          </div>
+          <div id="desktopFilters"></div>
+          <div class="stay-safe">
+            <strong>Stay safe</strong>
+            Never pay anyone to apply, interview or receive an offer. Verify the employer before sharing documents.
+          </div>
+        </aside>
+
+        <div>
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">DISCOVER</div>
+              <h2 class="panel-title">Job opportunities</h2>
+              <p class="panel-sub" id="oppCountSub">0 opportunities</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn-outline mobile-filter-btn" onclick="openFilterDrawer()">Filters</button>
+              <button class="btn-outline" onclick="loadJobsData(true)">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="active-chips" id="activeChips"></div>
+
+          <div class="table-card">
+            <table class="jobs-table">
+              <thead>
+                <tr>
+                  <th style="width:36%;">Role / Company</th>
+                  <th style="width:14%;">Location</th>
+                  <th style="width:12%;">Type</th>
+                  <th style="width:20%;">Experience / Match</th>
+                  <th style="width:14%;">Apply</th>
+                  <th style="width:4%;"></th>
+                </tr>
+              </thead>
+              <tbody id="jobsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button class="btn-outline" id="prevBtn" onclick="changePage(-1)">← Previous</button>
+            <span class="page-info" id="pageInfo">Page 1 of 1</span>
+            <button class="btn-outline" id="nextBtn" onclick="changePage(1)">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-dashboard" class="view-section">
+      <div class="panel-header">
+        <div>
+          <div class="eyebrow">TRACKER</div>
+          <h2 class="panel-title">Dashboard</h2>
+          <p class="panel-sub">Saved and applied jobs are stored locally in your browser.</p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Saved Jobs</div><div class="stat-val" id="dashSaved">0</div></div>
+        <div class="stat-card"><div class="stat-label">Applied Jobs</div><div class="stat-val" id="dashApplied">0</div></div>
+        <div class="stat-card"><div class="stat-label">Active Listings</div><div class="stat-val" id="dashTotal">0</div></div>
+      </div>
+      <div class="table-card">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--slate-200);font-weight:800;font-size:14px;color:var(--blue-deep);">Application Status Tracker</div>
+        <table class="jobs-table">
+          <thead><tr><th>Role / Company</th><th>Location</th><th>Status</th><th>Apply</th></tr></thead>
+          <tbody id="trackerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-profile" class="view-section">
+      <div class="panel-header">
+        <div>
+          <div class="eyebrow">CANDIDATE</div>
+          <h2 class="panel-title">My profile</h2>
+          <p class="panel-sub">Saving your skills and experience updates the Match % badge on every job card immediately.</p>
+        </div>
+      </div>
+      <div class="card-panel">
+        <div class="form-grid">
+          <div><label class="filter-label">Full Name</label><input id="profName" class="filter-input" type="text" placeholder="Your name" /></div>
+          <div><label class="filter-label">Preferred City / Remote</label><input id="profLoc" class="filter-input" type="text" placeholder="e.g., Bengaluru, Hyderabad, Remote" /></div>
+          <div><label class="filter-label">Experience Level (years)</label><input id="profExp" class="filter-input" type="number" min="0" max="30" /></div>
+          <div><label class="filter-label">Skills (comma separated)</label><input id="profSkills" class="filter-input" type="text" placeholder="SQL, PL/SQL, Python, Excel, Power BI" /></div>
+        </div>
+        <button class="btn-search" onclick="saveProfile()">Save profile &amp; update matches</button>
+      </div>
+      <div class="card-panel checklist">
+        <h3 style="font-size:15px;font-weight:800;color:var(--blue-deep);margin-bottom:10px;">Resume Readiness Checklist</h3>
+        <label><input type="checkbox" id="chk1" onchange="saveChecklist()"> Keep resume concise (1–2 pages) with measurable impact</label>
+        <label><input type="checkbox" id="chk2" onchange="saveChecklist()"> Match core keywords from the job description (SQL, Python, Excel, etc.)</label>
+        <label><input type="checkbox" id="chk3" onchange="saveChecklist()"> Verify phone number, email, and LinkedIn URL before applying</label>
+        <label><input type="checkbox" id="chk4" onchange="saveChecklist()"> Carry printed resume copies &amp; ID proof for walk-in drives</label>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="quickDrawerBg" onclick="if(event.target.id==='quickDrawerBg') closeQuickDrawer()">
+    <div class="drawer" id="quickDrawerContent"></div>
+  </div>
+
+  <div class="drawer-backdrop" id="filterDrawerBg" onclick="if(event.target.id==='filterDrawerBg') closeFilterDrawer()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--blue-deep);">Filters</h3>
+          <p style="font-size:12px;color:var(--slate-500);">Filter across IT, Non-IT &amp; Special roles</p>
+        </div>
+        <button class="close-btn" onclick="closeFilterDrawer()">×</button>
+      </div>
+      <div id="mobileFilters"></div>
+      <div style="display:flex;gap:10px;margin-top:auto;">
+        <button class="btn-outline" style="flex:1;justify-content:center;" onclick="resetAllFilters()">Reset</button>
+        <button class="btn-search" style="flex:1;justify-content:center;" onclick="closeFilterDrawer()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const CATEGORIES = {
+      IT: [
+        "Software Development","Frontend Development","Backend Development","Full Stack Development",
+        "Database Development","Data Engineering","Cloud Data Platforms","Data Analytics",
+        "Data Science","Artificial Intelligence","Machine Learning","Testing & QA","DevOps",
+        "Cloud Computing","Cybersecurity","Networking","IT Support","Systems & Infrastructure",
+        "Mobile Development","UI/UX Design","ERP & Enterprise Apps","CRM Platforms",
+        "Business Analysis","IT Project Management","Product Management","Blockchain & Web3",
+        "IoT & Embedded","Robotics & Automation","Game Development","AR/VR","IT Operations",
+        "Low-Code & No-Code","Web & CMS","Integration & APIs","Technical Writing",
+        "IT Sales & Consulting","GIS & Geospatial Tech","AI Data Operations",
+        "Mainframe & Legacy Systems","Enterprise Data Governance"
+      ],
+      NonIT: [
+        "BPO — Voice","BPO — Non-Voice","KPO & BPM","Customer Service","Banking","Finance",
+        "Accounting","Insurance","Sales","Business Development","Retail","E-Commerce",
+        "Digital Marketing","Human Resources","Recruitment","Administration","Back Office",
+        "Healthcare — Clinical","Nursing","Medical Coding","Teaching","Mechanical Engineering",
+        "Civil Engineering","Electrical Engineering","Electronics Engineering","Manufacturing",
+        "Logistics","Warehouse","Delivery","Hospitality","Security","Real Estate","Legal",
+        "Content & Writing","Graphic Design","Video & Animation","Telecom","Skilled Trades"
+      ],
+      Special: [
+        "Fresher Jobs","10th Pass Jobs","12th Pass Jobs","ITI Jobs","Diploma Jobs",
+        "Any Graduate","Work From Home","Part-Time Jobs","Internships","Apprenticeships",
+        "Walk-In Jobs","Freelance Jobs","Gig Jobs","Return-to-Work",
+        "Jobs for Persons with Disabilities","Women-Focused Opportunities","Ex-Servicemen Jobs"
+      ]
+    };
+
+    const FALLBACK_JOBS = [
+      { id: "j1", title: "Oracle PL/SQL & SQL Developer", company: "Oracle India", group: "IT", category: "Database Development", source: "Direct Employer", isDirect: true, location: "Bengaluru", mode: "Hybrid", type: "Full-time", salary: "₹5–8 LPA", minExp: 1, expLabel: "1–3 yrs", daysAgo: 0, special: [], applyUrl: "https://www.oracle.com/careers/", skills: ["SQL", "PL/SQL", "Oracle 19c", "CTEs", "Query Tuning"], desc: "Build and optimize PL/SQL packages, stored procedures, and reporting queries for enterprise applications." },
+      { id: "j2", title: "Associate Data Analyst", company: "Labcorp", group: "IT", category: "Data Analytics", source: "Direct Employer", isDirect: true, location: "Bengaluru", mode: "Hybrid", type: "Full-time", salary: "₹4–6 LPA", minExp: 0, expLabel: "0–2 yrs", daysAgo: 1, special: ["Fresher Jobs", "Any Graduate"], applyUrl: "https://careers.labcorp.com/", skills: ["SQL", "Excel", "Power BI", "Python"], desc: "Clean healthcare datasets and build automated KPI dashboards for operations teams." },
+      { id: "j3", title: "Python Backend Developer", company: "Zoho Corp", group: "IT", category: "Backend Development", source: "Direct Employer", isDirect: true, location: "Chennai", mode: "On-site", type: "Full-time", salary: "₹4.5–7 LPA", minExp: 0, expLabel: "0–2 yrs", daysAgo: 1, special: ["Fresher Jobs"], applyUrl: "https://www.zoho.com/careers/", skills: ["Python", "REST APIs", "SQL", "Git"], desc: "Develop scalable backend services and APIs powering cloud business applications." },
+      { id: "j4", title: "React Frontend Developer", company: "Freshworks", group: "IT", category: "Frontend Development", source: "LinkedIn", isDirect: false, location: "Remote", mode: "Remote", type: "Full-time", salary: "₹6–10 LPA", minExp: 1, expLabel: "1–3 yrs", daysAgo: 2, special: ["Work From Home"], applyUrl: "https://www.freshworks.com/company/careers/", skills: ["React", "JavaScript", "HTML/CSS", "TypeScript"], desc: "Create fast, accessible customer engagement dashboards with modern React." },
+      { id: "j5", title: "AWS Cloud Support Engineer", company: "Amazon India", group: "IT", category: "Cloud Computing", source: "Direct Employer", isDirect: true, location: "Hyderabad", mode: "Hybrid", type: "Full-time", salary: "₹5–9 LPA", minExp: 0, expLabel: "0–2 yrs", daysAgo: 2, special: ["Fresher Jobs"], applyUrl: "https://www.amazon.jobs/", skills: ["AWS", "Linux", "Networking", "SQL"], desc: "Troubleshoot cloud infrastructure, IAM, and database issues for global enterprise customers." },
+      { id: "j6", title: "QA Automation Engineer (Selenium)", company: "Infosys", group: "IT", category: "Testing & QA", source: "Career Portal", isDirect: false, location: "Bengaluru", mode: "Hybrid", type: "Full-time", salary: "₹3.8–6 LPA", minExp: 1, expLabel: "1–3 yrs", daysAgo: 3, special: ["Any Graduate"], applyUrl: "https://www.infosys.com/careers/", skills: ["Selenium", "Java", "API Testing", "SQL"], desc: "Write automated regression suites and integrate test runs into CI/CD pipelines." },
+      { id: "j7", title: "Data Analyst Intern (PPO)", company: "NielsenIQ", group: "IT", category: "Data Analytics", source: "Direct Employer", isDirect: true, location: "Remote", mode: "Remote", type: "Internship", salary: "₹25k/month", minExp: 0, expLabel: "Fresher", daysAgo: 0, special: ["Internships", "Work From Home", "Fresher Jobs"], applyUrl: "https://nielseniq.com/global/en/careers/", skills: ["SQL", "Excel", "Python", "Power BI"], desc: "Hands-on 6-month analytics internship with pre-placement offer (PPO) opportunity." },
+      { id: "j8", title: "Walk-In: BPO Non-Voice / Chat Support", company: "Tech Mahindra", group: "NonIT", category: "BPO — Non-Voice", source: "Direct Employer", isDirect: true, location: "Hyderabad", mode: "On-site", type: "Full-time", salary: "₹2.5–3.6 LPA", minExp: 0, expLabel: "0–1 yr", daysAgo: 0, special: ["Walk-In Jobs", "Fresher Jobs", "12th Pass Jobs", "10th/12th Pass"], applyUrl: "https://careers.techmahindra.com/", skills: ["Typing", "Written English", "Chat Support"], desc: "Walk-in drive for chat and email support executives. Immediate joiners preferred." },
+      { id: "j9", title: "Branch Operations Executive", company: "HDFC Bank", group: "NonIT", category: "Banking", source: "Direct Employer", isDirect: true, location: "Bengaluru", mode: "On-site", type: "Full-time", salary: "₹3–4.5 LPA", minExp: 0, expLabel: "0–2 yrs", daysAgo: 3, special: ["Fresher Jobs", "Any Graduate"], applyUrl: "https://www.hdfcbank.com/personal/about-us/careers", skills: ["Banking Ops", "KYC", "Customer Service", "Excel"], desc: "Handle branch operations, KYC verification, and customer account servicing." },
+      { id: "j10", title: "Junior Accountant (Tally & GST)", company: "Sleek India", group: "NonIT", category: "Accounting", source: "Himalayas", isDirect: false, location: "Remote", mode: "Remote", type: "Full-time", salary: "₹3–4.8 LPA", minExp: 0, expLabel: "0–2 yrs", daysAgo: 4, special: ["Work From Home", "Any Graduate"], applyUrl: "https://sleek.com/careers/", skills: ["Accounting", "Tally", "GST", "Excel"], desc: "Maintain ledgers, prepare GST filings, and assist with monthly reconciliations." },
+      { id: "j11", title: "Staff Nurse (ICU / General Ward)", company: "Apollo Hospitals", group: "NonIT", category: "Nursing", source: "Direct Employer", isDirect: true, location: "Chennai", mode: "On-site", type: "Full-time", salary: "₹2.8–4.2 LPA", minExp: 0, expLabel: "0–3 yrs", daysAgo: 1, special: ["Diploma Jobs", "ITI/Diploma", "Walk-In Jobs"], applyUrl: "https://www.apollohospitals.com/careers/", skills: ["Patient Care", "GNM/B.Sc Nursing", "ICU Care"], desc: "Provide clinical nursing care in rotational shifts with full hospital benefits." },
+      { id: "j12", title: "Logistics & Dispatch Executive", company: "Delhivery", group: "NonIT", category: "Logistics", source: "Career Portal", isDirect: false, location: "Hyderabad", mode: "On-site", type: "Full-time", salary: "₹2.4–3.8 LPA", minExp: 0, expLabel: "0–2 yrs", daysAgo: 2, special: ["Any Graduate", "12th Pass Jobs", "10th/12th Pass"], applyUrl: "https://www.delhivery.com/careers/", skills: ["Logistics", "Excel", "Dispatch Tracking"], desc: "Coordinate hub dispatches, track SLA metrics, and manage fleet rosters." },
+      { id: "j13", title: "Warehouse Associate / Packer", company: "Flipkart Supply Chain", group: "NonIT", category: "Warehouse", source: "Direct Employer", isDirect: true, location: "Bengaluru", mode: "On-site", type: "Full-time", salary: "₹18k–24k/month", minExp: 0, expLabel: "Fresher", daysAgo: 0, special: ["10th Pass Jobs", "12th Pass Jobs", "10th/12th Pass", "Walk-In Jobs"], applyUrl: "https://www.flipkartcareers.com/", skills: ["Picking", "Packing", "Inventory"], desc: "Direct hiring for warehouse associates, pickers, and packers. No fees required." },
+      { id: "j14", title: "Delivery Partner / Executive", company: "Swiggy / Zomato Fleet", group: "NonIT", category: "Delivery", source: "Career Portal", isDirect: false, location: "Anantapur", mode: "On-site", type: "Part-time", salary: "₹15k–28k/month", minExp: 0, expLabel: "Fresher", daysAgo: 1, special: ["10th Pass Jobs", "10th/12th Pass", "Part-Time Jobs", "Gig Jobs"], applyUrl: "https://www.swiggy.com/careers", skills: ["Two-wheeler", "Navigation", "Customer Service"], desc: "Flexible part-time or full-time local delivery opportunities with weekly payouts." },
+      { id: "j15", title: "ITI Electrician / Maintenance Technician", company: "Tata Motors", group: "NonIT", category: "Skilled Trades", source: "Direct Employer", isDirect: true, location: "Pune", mode: "On-site", type: "Full-time", salary: "₹2.2–3.5 LPA", minExp: 0, expLabel: "0–2 yrs", daysAgo: 2, special: ["ITI Jobs", "ITI/Diploma", "Apprenticeships"], applyUrl: "https://www.tatamotors.com/careers/", skills: ["ITI Electrical", "Maintenance", "Safety"], desc: "Plant electrical maintenance and preventive inspection roles for ITI & Diploma holders." }
+    ];
+
+    const state = {
+      jobs: [...FALLBACK_JOBS],
+      saved: JSON.parse(localStorage.getItem("nu_saved") || "[]"),
+      statuses: JSON.parse(localStorage.getItem("nu_statuses") || "{}"),
+      profile: JSON.parse(localStorage.getItem("nu_profile") || JSON.stringify({
+        name: "", location: "Bengaluru", exp: 1, skills: "SQL, PL/SQL, Python, Excel, Power BI"
+      })),
+      page: 1, perPage: 8,
+      filters: {
+        group: "All", category: "All categories", catSearch: "", mode: "Any mode",
+        type: "All types", exp: "Any experience", source: "All sources",
+        date: "Any date", relevance: "Any match", quick: "",
+        profession: "", walkinOnly: false, walkinCity: "All"
+      }
+    };
+
+    async function loadJobsData(showNotice = false) {
+      try {
+        const res = await fetch("./jobs.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            state.jobs = data;
+            if (showNotice) showToast(`Synced ${data.length} live jobs from jobs.json.`);
+            renderJobs();
+            return;
+          }
+        }
+      } catch (e) {}
+      if (showNotice) showToast("Listings refreshed (using built-in India sample feed).");
+      renderJobs();
+    }
+
+    function computeMatch(job) {
+      const userSkills = state.profile.skills.toLowerCase().split(",").map(s => s.trim()).filter(Boolean);
+      const hay = `${job.title} ${job.category} ${(job.skills || []).join(" ")}`.toLowerCase();
+      let hits = 0;
+      userSkills.forEach(s => { if (s && hay.includes(s)) hits++; });
+      const skillScore = userSkills.length ? Math.round((hits / Math.max(2, Math.min(userSkills.length, 4))) * 70) : 0;
+      const expOk = (job.minExp || 0) === 0 || state.profile.exp >= job.minExp;
+      const pct = Math.min(96, skillScore + (expOk ? 24 : 0));
+      const elig = (job.minExp || 0) === 0 ? "Open to all experience" : expOk ? "Meets stated minimum" : "Below stated minimum";
+      return { pct, elig, expOk };
+    }
+
+    function getCategoryOptions() {
+      const g = state.filters.group;
+      let list = g === "All" ? [...CATEGORIES.IT, ...CATEGORIES.NonIT, ...CATEGORIES.Special] : (CATEGORIES[g] || []);
+      const q = state.filters.catSearch.trim().toLowerCase();
+      if (q) list = list.filter(c => c.toLowerCase().includes(q));
+      return list;
+    }
+
+    function buildFiltersHTML() {
+      const opts = getCategoryOptions();
+      return `
+        <div class="group-tabs">
+          <button class="group-tab ${state.filters.group === "All" ? "active" : ""}" onclick="setFilter('group','All')">All</button>
+          <button class="group-tab ${state.filters.group === "IT" ? "active" : ""}" onclick="setFilter('group','IT')">IT &amp; Tech (40)</button>
+          <button class="group-tab ${state.filters.group === "NonIT" ? "active" : ""}" onclick="setFilter('group','NonIT')">Non-IT (90)</button>
+          <button class="group-tab ${state.filters.group === "Special" ? "active" : ""}" onclick="setFilter('group','Special')">Special (18)</button>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Search Category</label>
+          <input class="filter-input" type="text" placeholder="Type SQL, Nurse, BPO..." value="${state.filters.catSearch}" oninput="state.filters.catSearch=this.value;renderFilters()" />
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <select class="filter-select" onchange="setFilter('category', this.value)">
+            <option value="All categories">All categories</option>
+            ${opts.map(c => `<option value="${c}" ${state.filters.category === c ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Work mode</label>
+          <select class="filter-select" onchange="setFilter('mode', this.value)">
+            ${["Any mode","Remote","Hybrid","On-site"].map(v => `<option ${state.filters.mode === v ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Employment type</label>
+          <select class="filter-select" onchange="setFilter('type', this.value)">
+            ${["All types","Full-time","Part-time","Internship","Contract"].map(v => `<option ${state.filters.type === v ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Your experience</label>
+          <select class="filter-select" onchange="setFilter('exp', this.value)">
+            ${["Any experience","Fresher (0–1 yr)","1–3 yrs","3+ yrs"].map(v => `<option ${state.filters.exp === v ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Application source</label>
+          <select class="filter-select" onchange="setFilter('source', this.value)">
+            ${["All sources","Direct Employer","LinkedIn","Career Portal","Himalayas"].map(v => `<option ${state.filters.source === v ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Source listing date</label>
+          <select class="filter-select" onchange="setFilter('date', this.value)">
+            ${["Any date","Last 24 hrs","Last 3 days","Last 7 days"].map(v => `<option ${state.filters.date === v ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Profile relevance</label>
+          <select class="filter-select" onchange="setFilter('relevance', this.value)">
+            ${["Any match","50%+ match","Meets stated minimum"].map(v => `<option ${state.filters.relevance === v ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
+      `;
+    }
+
+    function renderFilters() {
+      const html = buildFiltersHTML();
+      const d = document.getElementById("desktopFilters");
+      const m = document.getElementById("mobileFilters");
+      if (d) d.innerHTML = html;
+      if (m) m.innerHTML = html;
+    }
+
+    function setFilter(key, val) {
+      state.filters[key] = val;
+      if (key === "group") state.filters.category = "All categories";
+      state.page = 1;
+      renderFilters();
+      renderJobs();
+    }
+
+    function setQuickSelect(kind, val) {
+      if (kind === "exp") state.filters.exp = val || "Any experience";
+      else if (kind === "profession") state.filters.profession = val;
+      else if (kind === "mode") state.filters.mode = val || "Any mode";
+      state.page = 1;
+      renderFilters();
+      renderJobs();
+    }
+
+    function toggleWalkinPill(btn) {
+      state.filters.walkinOnly = !state.filters.walkinOnly;
+      btn.classList.toggle("active", state.filters.walkinOnly);
+      document.getElementById("walkinSubbar").classList.toggle("open", state.filters.walkinOnly);
+      if (!state.filters.walkinOnly) {
+        state.filters.walkinCity = "All";
+        document.querySelectorAll(".w-loc-chip").forEach(c => c.classList.toggle("active", c.dataset.wloc === "All"));
+      }
+      state.page = 1;
+      renderJobs();
+    }
+
+    function setWalkinCity(btn) {
+      state.filters.walkinCity = btn.dataset.wloc;
+      document.querySelectorAll(".w-loc-chip").forEach(c => c.classList.toggle("active", c.dataset.wloc === state.filters.walkinCity));
+      state.page = 1;
+      renderJobs();
+    }
+
+    function toggleQuickChip(btn) {
+      const val = btn.dataset.quick;
+      state.filters.quick = state.filters.quick === val ? "" : val;
+      document.querySelectorAll(".q-chip[data-quick]:not([data-quick='Walk-In Jobs'])").forEach(c => c.classList.toggle("active", c.dataset.quick === state.filters.quick));
+      state.page = 1;
+      renderJobs();
+    }
+
+    function resetAllFilters() {
+      state.filters = {
+        group: "All", category: "All categories", catSearch: "", mode: "Any mode",
+        type: "All types", exp: "Any experience", source: "All sources",
+        date: "Any date", relevance: "Any match", quick: "",
+        profession: "", walkinOnly: false, walkinCity: "All"
+      };
+      document.getElementById("whatInput").value = "";
+      document.getElementById("whereInput").value = "";
+      document.getElementById("qExpSelect").value = "";
+      document.getElementById("qProfSelect").value = "";
+      document.getElementById("qModeSelect").value = "";
+      document.querySelectorAll(".q-chip[data-quick]").forEach(c => c.classList.remove("active"));
+      document.getElementById("walkinSubbar").classList.remove("open");
+      document.querySelectorAll(".w-loc-chip").forEach(c => c.classList.toggle("active", c.dataset.wloc === "All"));
+      state.page = 1;
+      renderFilters();
+      renderJobs();
+      showToast("All filters reset.");
+    }
+
+    function resetAndRender() { state.page = 1; renderJobs(); }
+
+    function renderActiveChips() {
+      const f = state.filters;
+      const chips = [];
+      if (f.quick) chips.push(["quick", f.quick]);
+      if (f.group !== "All") chips.push(["group", f.group]);
+      if (f.category !== "All categories") chips.push(["category", f.category]);
+      if (f.mode !== "Any mode") chips.push(["mode", f.mode]);
+      if (f.type !== "All types") chips.push(["type", f.type]);
+      if (f.exp !== "Any experience") chips.push(["exp", f.exp]);
+      if (f.source !== "All sources") chips.push(["source", f.source]);
+      if (f.date !== "Any date") chips.push(["date", f.date]);
+      if (f.relevance !== "Any match") chips.push(["relevance", f.relevance]);
+
+      document.getElementById("activeChips").innerHTML = chips.map(([k, v]) => `
+        <span class="a-chip">${v} <button aria-label="Remove filter" onclick="removeChip('${k}')">×</button></span>
+      `).join("");
+    }
+
+    function removeChip(key) {
+      const defaults = {
+        quick: "", group: "All", category: "All categories", mode: "Any mode",
+        type: "All types", exp: "Any experience", source: "All sources",
+        date: "Any date", relevance: "Any match"
+      };
+      state.filters[key] = defaults[key];
+      if (key === "quick") document.querySelectorAll(".q-chip[data-quick]").forEach(c => c.classList.remove("active"));
+      state.page = 1;
+      renderFilters();
+      renderJobs();
+    }
+
+    function getFilteredJobs() {
+      const what = document.getElementById("whatInput").value.trim().toLowerCase();
+      const where = document.getElementById("whereInput").value.trim().toLowerCase();
+      const f = state.filters;
+      let list = state.jobs.map(j => ({ ...j, _m: computeMatch(j) }));
+
+      if (what) list = list.filter(j => `${j.title} ${j.company} ${j.category} ${(j.skills||[]).join(" ")}`.toLowerCase().includes(what));
+      if (where) list = list.filter(j => `${j.location} ${j.mode}`.toLowerCase().includes(where));
+      if (f.group === "IT" || f.group === "NonIT") list = list.filter(j => j.group === f.group);
+      if (f.group === "Special") list = list.filter(j => (j.special || []).length > 0);
+      if (f.category !== "All categories") list = list.filter(j => j.category === f.category || (j.special || []).includes(f.category));
+      if (f.profession === "IT") list = list.filter(j => j.group === "IT");
+      if (f.profession === "Non-IT") list = list.filter(j => j.group === "NonIT");
+      if (f.profession === "Diploma") list = list.filter(j => (j.special || []).includes("Diploma Jobs") || (j.special || []).includes("ITI/Diploma") || j.category === "Skilled Trades");
+      if (f.profession === "Nursing") list = list.filter(j => j.category === "Nursing" || /nurse|nursing/i.test(j.title));
+      if (f.quick) list = list.filter(j => (j.special || []).includes(f.quick) || (f.quick === "Work From Home" && j.mode === "Remote"));
+      if (f.walkinOnly) {
+        list = list.filter(j => (j.special || []).includes("Walk-In Jobs") || /walk-in/i.test(j.title));
+        if (f.walkinCity !== "All") list = list.filter(j => j.location.toLowerCase().includes(f.walkinCity.toLowerCase()));
+      }
+      if (f.mode !== "Any mode") list = list.filter(j => j.mode === f.mode);
+      if (f.type !== "All types") list = list.filter(j => j.type === f.type);
+      if (f.exp === "Fresher (0–1 yr)") list = list.filter(j => (j.minExp || 0) <= 1);
+      if (f.exp === "1–3 yrs") list = list.filter(j => (j.minExp || 0) <= 3);
+      if (f.exp === "3–5 yrs") list = list.filter(j => (j.minExp || 0) >= 3 && (j.minExp || 0) <= 5);
+      if (f.exp === "5+ yrs" || f.exp === "3+ yrs") list = list.filter(j => (j.minExp || 0) >= 3);
+      if (f.source !== "All sources") list = list.filter(j => j.source === f.source);
+      if (f.date === "Last 24 hrs") list = list.filter(j => (j.daysAgo || 0) <= 1);
+      if (f.date === "Last 3 days") list = list.filter(j => (j.daysAgo || 0) <= 3);
+      if (f.date === "Last 7 days") list = list.filter(j => (j.daysAgo || 0) <= 7);
+      if (f.relevance === "50%+ match") list = list.filter(j => j._m.pct >= 50);
+      if (f.relevance === "Meets stated minimum") list = list.filter(j => j._m.expOk);
+
+      return list.sort((a, b) => (b.isDirect - a.isDirect) || (b._m.pct - a._m.pct));
+    }
+
+    function renderJobs() {
+      renderActiveChips();
+      const list = getFilteredJobs();
+      const total = list.length;
+      document.getElementById("oppCountSub").textContent = `${total} opportunities`;
+
+      const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      const slice = list.slice((state.page - 1) * state.perPage, state.page * state.perPage);
+
+      const tbody = document.getElementById("jobsTableBody");
+      if (!slice.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:38px 16px;color:var(--slate-500);">No matching jobs found. Try clearing a filter or clicking <strong>Reset</strong>.</td></tr>`;
+      } else {
+        tbody.innerHTML = slice.map(j => {
+          const isSaved = state.saved.includes(j.id);
+          const cls = j.isDirect ? "btn-apply-direct" : "btn-apply-ext";
+          const label = j.isDirect ? "Direct apply ↗" : "External apply ↗";
+          return `
+            <tr>
+              <td>
+                <div class="role-title" onclick="openQuickView('${j.id}')">${j.title}</div>
+                <div class="company-line">${j.company} · ${j.source}${j.salary ? ` · <strong>${j.salary}</strong>` : ""}</div>
+                <span class="cat-tag">${j.category}</span>
+                <button class="view-link" onclick="openQuickView('${j.id}')">View details</button>
+              </td>
+              <td><div class="loc-main">${j.location}</div><div class="loc-sub">${j.mode}</div></td>
+              <td><span style="font-size:12.5px;font-weight:500;color:var(--slate-700);">${j.type}</span></td>
+              <td>
+                <div class="exp-main">${j.expLabel}</div>
+                <div class="match-sub">${j._m.pct}% match</div>
+                <div class="elig-sub ${j._m.expOk ? "meets" : ""}">${j._m.elig}</div>
+              </td>
+              <td class="col-apply"><a class="${cls}" href="${j.applyUrl}" target="_blank" rel="noopener" onclick="markApplied('${j.id}')">${label}</a></td>
+              <td class="col-save"><button class="star-btn ${isSaved ? "saved" : ""}" aria-label="Save job" onclick="toggleSave('${j.id}')">${isSaved ? "★" : "☆"}</button></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("pageInfo").textContent = `Page ${state.page} of ${totalPages}`;
+      document.getElementById("prevBtn").disabled = state.page <= 1;
+      document.getElementById("nextBtn").disabled = state.page >= totalPages;
+    }
+
+    function changePage(delta) {
+      state.page += delta;
+      renderJobs();
+      window.scrollTo({ top: 220, behavior: "smooth" });
+    }
+
+    function openQuickView(id) {
+      const j = state.jobs.find(x => x.id === id);
+      if (!j) return;
+      const m = computeMatch(j);
+      const isSaved = state.saved.includes(j.id);
+      const cls = j.isDirect ? "btn-apply-direct" : "btn-apply-ext";
+      document.getElementById("quickDrawerContent").innerHTML = `
+        <div class="drawer-head">
+          <div>
+            <span class="cat-tag">${j.category}</span>
+            <h3 style="font-size:20px;font-weight:800;color:var(--blue-deep);margin-top:6px;">${j.title}</h3>
+            <p style="font-size:13px;color:var(--slate-600);">${j.company} · ${j.location} (${j.mode}) · ${j.salary || "Salary not disclosed"}</p>
+          </div>
+          <button class="close-btn" onclick="closeQuickDrawer()">×</button>
+        </div>
+        <div class="drawer-box">
+          <h4>Match &amp; Eligibility Breakdown</h4>
+          <div style="font-size:15px;font-weight:800;color:var(--green-dark);">${m.pct}% profile match</div>
+          <div style="font-size:12.5px;color:var(--slate-600);margin-top:2px;">Experience: ${j.expLabel} — ${m.elig}</div>
+        </div>
+        <div class="drawer-box">
+          <h4>Role Summary</h4>
+          <p style="font-size:13.5px;color:var(--slate-700);">${j.desc || "Apply directly on the official employer portal. Verify all details before sharing personal documents."}</p>
+        </div>
+        <div class="drawer-box">
+          <h4>Key Skills</h4>
+          <div class="skill-chips">${(j.skills || []).map(s => `<span class="skill-chip">${s}</span>`).join("")}</div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:auto;">
+          <button class="btn-outline" style="flex:0.6;justify-content:center;" onclick="toggleSave('${j.id}');openQuickView('${j.id}')">${isSaved ? "★ Saved" : "☆ Save"}</button>
+          <a class="${cls}" style="flex:1;justify-content:center;padding:10px 14px;" href="${j.applyUrl}" target="_blank" rel="noopener" onclick="markApplied('${j.id}')">${j.isDirect ? "Direct apply ↗" : "External apply ↗"}</a>
+        </div>
+      `;
+      document.getElementById("quickDrawerBg").classList.add("open");
+    }
+
+    function closeQuickDrawer() { document.getElementById("quickDrawerBg").classList.remove("open"); }
+    function openFilterDrawer() { document.getElementById("filterDrawerBg").classList.add("open"); }
+    function closeFilterDrawer() { document.getElementById("filterDrawerBg").classList.remove("open"); }
+
+    function toggleSave(id) {
+      if (state.saved.includes(id)) {
+        state.saved = state.saved.filter(x => x !== id);
+        showToast("Removed from saved jobs.");
+      } else {
+        state.saved.push(id);
+        if (!state.statuses[id]) state.statuses[id] = "Saved";
+        showToast("Saved to Dashboard.");
+      }
+      localStorage.setItem("nu_saved", JSON.stringify(state.saved));
+      localStorage.setItem("nu_statuses", JSON.stringify(state.statuses));
+      renderJobs();
+      renderDashboard();
+    }
+
+    function markApplied(id) {
+      if (!state.saved.includes(id)) state.saved.push(id);
+      state.statuses[id] = "Applied";
+      localStorage.setItem("nu_saved", JSON.stringify(state.saved));
+      localStorage.setItem("nu_statuses", JSON.stringify(state.statuses));
+      showToast("Tracked as Applied in Dashboard.");
+      renderDashboard();
+    }
+
+    function updateStatus(id, status) {
+      state.statuses[id] = status;
+      localStorage.setItem("nu_statuses", JSON.stringify(state.statuses));
+      renderDashboard();
+      showToast(`Status updated to ${status}.`);
+    }
+
+    function renderDashboard() {
+      const appliedCount = Object.values(state.statuses).filter(s => s !== "Saved").length;
+      document.getElementById("dashSaved").textContent = state.saved.length;
+      document.getElementById("dashApplied").textContent = appliedCount;
+      document.getElementById("dashTotal").textContent = state.jobs.length;
+      const tbody = document.getElementById("trackerBody");
+      if (!state.saved.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--slate-500);">No saved or applied jobs yet. Click ☆ or Apply on any listing.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.saved.map(id => {
+        const j = state.jobs.find(x => x.id === id);
+        if (!j) return "";
+        const st = state.statuses[id] || "Saved";
+        return `
+          <tr>
+            <td><div class="role-title" onclick="openQuickView('${j.id}')">${j.title}</div><div class="company-line">${j.company}</div></td>
+            <td>${j.location} (${j.mode})</td>
+            <td>
+              <select class="filter-select" style="width:auto;padding:5px 8px;" onchange="updateStatus('${j.id}', this.value)">
+                ${["Saved","Applied","Interview","Offer"].map(o => `<option ${st === o ? "selected" : ""}>${o}</option>`).join("")}
+              </select>
+            </td>
+            <td><a class="${j.isDirect ? "btn-apply-direct" : "btn-apply-ext"}" href="${j.applyUrl}" target="_blank" rel="noopener">Open ↗</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function loadProfile() {
+      document.getElementById("profName").value = state.profile.name || "";
+      document.getElementById("profLoc").value = state.profile.location || "";
+      document.getElementById("profExp").value = state.profile.exp || 0;
+      document.getElementById("profSkills").value = state.profile.skills || "";
+      const chks = JSON.parse(localStorage.getItem("nu_checks") || "{}");
+      ["chk1","chk2","chk3","chk4"].forEach(id => { document.getElementById(id).checked = !!chks[id]; });
+    }
+
+    function saveProfile() {
+      state.profile = {
+        name: document.getElementById("profName").value.trim(),
+        location: document.getElementById("profLoc").value.trim(),
+        exp: Math.max(0, Number(document.getElementById("profExp").value) || 0),
+        skills: document.getElementById("profSkills").value.trim()
+      };
+      localStorage.setItem("nu_profile", JSON.stringify(state.profile));
+      renderJobs();
+      showToast("Profile saved! Match percentages updated.");
+    }
+
+    function saveChecklist() {
+      const chks = {};
+      ["chk1","chk2","chk3","chk4"].forEach(id => { chks[id] = document.getElementById(id).checked; });
+      localStorage.setItem("nu_checks", JSON.stringify(chks));
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+      document.getElementById(`view-${view}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      if (view === "dashboard") renderDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(msg) {
+      const w = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      w.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    renderFilters();
+    loadProfile();
+    renderJobs();
+    renderDashboard();
+    loadJobsData(false);
+  </script>
+</body>
+</html>
