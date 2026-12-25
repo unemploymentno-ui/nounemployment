@@ -8,8 +8,8 @@ from email.utils import parsedate_to_datetime
 
 # ================================================================
 # ZERO-COST AUTO JOB FETCHER FOR NOUNEMPLOYMENT
-# Sources: Remotive API, Arbeitnow API, Google News RSS
-# No API keys, no paid credits, 100% free public feeds.
+# Sources: Remotive API, Arbeitnow API, Jobicy API, Google News RSS
+# Extracts HR emails/phones & classifies IT / Non-IT (Voice/Non-Voice)
 # ================================================================
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; NoUnemploymentBot/1.0)"}
@@ -22,16 +22,31 @@ def fetch_url(url, timeout=15):
 def strip_html(text):
     return re.sub(r"<[^>]+>", " ", text or "").strip()
 
+def extract_contact(text):
+    if not text:
+        return "", ""
+    # Extract HR / recruiter email
+    emails = re.findall(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", text)
+    email = emails[0] if emails else ""
+    # Extract Indian mobile number (+91 or 10 digits starting with 6-9)
+    phones = re.findall(r"(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b", text)
+    phone = phones[0] if phones else ""
+    return email, phone
+
 def classify_job(title, desc="", tags_text=""):
     hay = f"{title} {desc} {tags_text}".lower()
 
     # Determine Group & Category
     group = "IT"
     category = "Software Development"
-    if any(k in hay for k in ["nurse", "nursing", "gnm", "icu", "hospital", "clinical", "medical"]):
-        group, category = "NonIT", "Nursing"
-    elif any(k in hay for k in ["bpo", "voice", "non-voice", "chat support", "call center", "customer care"]):
+    if any(k in hay for k in ["voice process", "inbound voice", "outbound voice", "telecaller", "telesales", "call center"]):
+        group, category = "NonIT", "BPO — Voice"
+    elif any(k in hay for k in ["non-voice", "non voice", "chat support", "email support", "back office", "data entry"]):
         group, category = "NonIT", "BPO — Non-Voice"
+    elif any(k in hay for k in ["bpo", "customer care", "customer service", "customer support"]):
+        group, category = "NonIT", "Customer Service"
+    elif any(k in hay for k in ["nurse", "nursing", "gnm", "icu", "hospital", "clinical", "medical"]):
+        group, category = "NonIT", "Nursing"
     elif any(k in hay for k in ["account", "tally", "gst", "finance", "audit", "payroll"]):
         group, category = "NonIT", "Accounting"
     elif any(k in hay for k in ["bank", "kyc", "loan", "credit officer", "branch"]):
@@ -78,6 +93,9 @@ def classify_job(title, desc="", tags_text=""):
     if any(k in hay for k in ["remote", "work from home", "wfh"]):
         special.append("Work From Home")
 
+    # Scam risk warning check
+    scam_flag = any(k in hay for k in ["registration fee", "security deposit", "pay to apply", "whatsapp only guaranteed"])
+
     # Experience guess
     min_exp, exp_label = 0, "0–2 yrs"
     if "5+" in hay or "senior" in hay or "lead" in hay or "staff" in hay:
@@ -89,7 +107,7 @@ def classify_job(title, desc="", tags_text=""):
     elif "fresher" in hay or "intern" in hay:
         min_exp, exp_label = 0, "Fresher"
 
-    return group, category, list(set(special)), min_exp, exp_label
+    return group, category, list(set(special)), min_exp, exp_label, scam_flag
 
 def days_since(date_str):
     try:
@@ -103,13 +121,15 @@ def days_since(date_str):
 def fetch_remotive():
     jobs = []
     try:
-        data = json.loads(fetch_url("https://remotive.com/api/remote-jobs?limit=60"))
+        data = json.loads(fetch_url("https://remotive.com/api/remote-jobs?limit=150"))
         for idx, j in enumerate(data.get("jobs", [])):
             title = j.get("title", "").strip()
             company = j.get("company_name", "Employer").strip()
-            desc = strip_html(j.get("description", ""))[:260]
+            raw_desc = strip_html(j.get("description", ""))
+            email, phone = extract_contact(raw_desc)
+            desc = raw_desc[:260]
             tags = j.get("tags", [])
-            group, category, special, min_exp, exp_label = classify_job(title, desc, " ".join(tags))
+            group, category, special, min_exp, exp_label, scam_flag = classify_job(title, desc, " ".join(tags))
             if "Work From Home" not in special:
                 special.append("Work From Home")
             jobs.append({
@@ -130,6 +150,9 @@ def fetch_remotive():
                 "special": special,
                 "applyUrl": j.get("url", "#"),
                 "skills": tags[:5] if tags else [category],
+                "hrEmail": email,
+                "hrPhone": phone,
+                "scamFlag": scam_flag,
                 "desc": desc or "Apply directly on the linked career page."
             })
     except Exception as e:
@@ -140,26 +163,35 @@ def fetch_arbeitnow():
     jobs = []
     try:
         data = json.loads(fetch_url("https://www.arbeitnow.com/api/job-board-api"))
-        for idx, j in enumerate(data.get("data", [])[:50]):
+        for idx, j in enumerate(data.get("data", [])[:150]):
             title = j.get("title", "").strip()
-            company = j.get("company_name", "Employer").strip()
-            desc = strip_html(j.get("description", ""))[:260]
-            tags = j.get("tags", [])
-            is_remote = bool(j.get("remote"))
-            group, category, special, min_exp, exp_label = classify_job(title, desc, " ".join(tags))
-            if is_remote and "Work From Home" not in special:
+def fetch_jobicy():
+    jobs = []
+    try:
+        data = json.loads(fetch_url("https://jobicy.com/api/v2/remote-jobs?count=50"))
+        for idx, j in enumerate(data.get("jobs", [])):
+            title = (j.get("jobTitle") or "").strip()
+            company = (j.get("companyName") or "Employer").strip()
+            raw_desc = strip_html(j.get("jobDescription", ""))
+            email, phone = extract_contact(raw_desc)
+            desc = raw_desc[:260]
+            tags = j.get("jobIndustry") or []
+            if isinstance(tags, str):
+                tags = [tags]
+            group, category, special, min_exp, exp_label, scam_flag = classify_job(title, desc, " ".join(tags))
+            if "Work From Home" not in special:
                 special.append("Work From Home")
             jobs.append({
-                "id": f"arb-{idx}-{re.sub(r'[^a-z0-9]', '', title.lower())[:12]}",
+                "id": f"jbc-{j.get('id', idx)}",
                 "title": title,
                 "company": company,
                 "group": group,
                 "category": category,
-                "source": "Arbeitnow",
+                "source": "Jobicy",
                 "isDirect": False,
-                "location": j.get("location") or ("Remote" if is_remote else "India"),
-                "mode": "Remote" if is_remote else "On-site",
-                "type": "Full-time",
+                "location": j.get("jobGeo") or "Remote",
+                "mode": "Remote",
+                "type": (j.get("jobType") or ["Full-time"])[0] if isinstance(j.get("jobType"), list) else "Full-time",
                 "salary": "Not disclosed",
                 "minExp": min_exp,
                 "expLabel": exp_label,
@@ -167,18 +199,70 @@ def fetch_arbeitnow():
                 "special": special,
                 "applyUrl": j.get("url", "#"),
                 "skills": tags[:5] if tags else [category],
+                "hrEmail": email,
+                "hrPhone": phone,
+                "scamFlag": scam_flag,
                 "desc": desc or "Apply directly on the linked career page."
             })
     except Exception as e:
-        print("Arbeitnow error:", e)
+        print("Jobicy error:", e)
+    return jobs
+
+def fetch_himalayas():
+    jobs = []
+    try:
+        data = json.loads(fetch_url("https://himalayas.app/jobs/api?limit=50"))
+        for idx, j in enumerate(data.get("jobs", [])):
+            title = (j.get("title") or "").strip()
+            company = (j.get("companyName") or "Employer").strip()
+            raw_desc = strip_html(j.get("description", ""))
+            email, phone = extract_contact(raw_desc)
+            desc = raw_desc[:260]
+            tags = j.get("categories") or []
+            group, category, special, min_exp, exp_label, scam_flag = classify_job(title, desc, " ".join(tags))
+            if "Work From Home" not in special:
+                special.append("Work From Home")
+            loc_list = j.get("locationRestrictions") or []
+            location = ", ".join(loc_list[:2]) if loc_list else "Worldwide / Remote"
+            jobs.append({
+                "id": f"him-{idx}-{re.sub(r'[^a-z0-9]', '', title.lower())[:12]}",
+                "title": title,
+                "company": company,
+                "group": group,
+                "category": category,
+                "source": "Himalayas",
+                "isDirect": False,
+                "location": location,
+                "mode": "Remote",
+                "type": "Full-time",
+                "salary": "Not disclosed",
+                "minExp": min_exp,
+                "expLabel": exp_label,
+                "daysAgo": 1,
+                "special": special,
+                "applyUrl": j.get("applicationLink") or j.get("guid") or "#",
+                "skills": tags[:5] if tags else [category],
+                "hrEmail": email,
+                "hrPhone": phone,
+                "scamFlag": scam_flag,
+                "desc": desc or "Apply directly on the linked career page."
+            })
+    except Exception as e:
+        print("Himalayas error:", e)
     return jobs
 
 def fetch_rss_queries():
     queries = [
         ("walk-in drive Bengaluru Hyderabad Chennai hiring", "Walk-In Jobs", "On-site"),
-        ("staff nurse nursing jobs India hospital hiring", "Nursing", "On-site"),
+        ("BPO voice process jobs Hyderabad Bengaluru hiring", "BPO — Voice", "On-site"),
+        ("non voice chat support back office jobs India hiring", "BPO — Non-Voice", "Hybrid"),
+        ("fresher IT jobs SQL Python Java India 2026 apply", "Fresher Jobs", "Hybrid"),
+        ("banking jobs HDFC ICICI Axis KYC officer India hiring", "Banking", "On-site"),
+        ("staff nurse nursing pharmacy hospital jobs India hiring", "Nursing", "On-site"),
+        ("data analyst Power BI Excel MIS jobs India hiring", "Data Analytics", "Hybrid"),
         ("internship fresher jobs India 2026 apply", "Internships", "Hybrid"),
         ("diploma ITI electrician technician jobs India", "Diploma Jobs", "On-site"),
+        ("customer support telecaller work from home India", "Work From Home", "Remote"),
     ]
     jobs = []
     for q, hint_tag, mode in queries:
@@ -191,9 +275,9 @@ def fetch_rss_queries():
                 link = (item.findtext("link") or "#").strip()
                 pub = item.findtext("pubDate") or ""
                 d_ago = days_since(pub)
-                if d_ago > 14:
+                if d_ago > 30:
                     continue
-                group, category, special, min_exp, exp_label = classify_job(title, hint_tag)
+                group, category, special, min_exp, exp_label, scam_flag = classify_job(title, hint_tag)
                 if hint_tag in ("Walk-In Jobs", "Internships", "Diploma Jobs") and hint_tag not in special:
                     special.append(hint_tag)
                 city = "India"
@@ -219,6 +303,9 @@ def fetch_rss_queries():
                     "special": special,
                     "applyUrl": link,
                     "skills": [category],
+                    "hrEmail": "",
+                    "hrPhone": "",
+                    "scamFlag": scam_flag,
                     "desc": f"Latest update discovered via public feed ({hint_tag}). Verify employer details before applying."
                 })
         except Exception as e:
@@ -229,6 +316,8 @@ def main():
     all_jobs = []
     all_jobs.extend(fetch_remotive())
     all_jobs.extend(fetch_arbeitnow())
+    all_jobs.extend(fetch_jobicy())
+    all_jobs.extend(fetch_himalayas())
     all_jobs.extend(fetch_rss_queries())
 
     # Deduplicate by normalized title + company
