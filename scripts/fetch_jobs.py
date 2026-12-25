@@ -301,6 +301,9 @@ def fetch_rss_queries():
         ("internship fresher jobs India 2026 apply", "Internships", "Hybrid"),
         ("diploma ITI electrician technician jobs India", "Diploma Jobs", "On-site"),
         ("customer support telecaller work from home India", "Work From Home", "Remote"),
+        ("site:naukri.com/job-listings fresher OR developer OR BPO India", "Naukri", "Hybrid"),
+        ("site:linkedin.com/jobs/view hiring India fresher OR analyst OR engineer", "LinkedIn", "Hybrid"),
+        ("walk-in interview Hyderabad Bengaluru HR contact email phone", "Walk-In Jobs", "On-site"),
     ]
     jobs = []
     for q, hint_tag, mode in queries:
@@ -312,10 +315,12 @@ def fetch_rss_queries():
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "#").strip()
                 pub = item.findtext("pubDate") or ""
+                raw_desc = strip_html(item.findtext("description") or "")
+                email, phone = extract_contact(f"{title} {raw_desc}")
                 d_ago = days_since(pub)
                 if d_ago > 30:
                     continue
-                group, category, special, min_exp, exp_label, scam_flag = classify_job(title, hint_tag)
+                group, category, special, min_exp, exp_label, scam_flag = classify_job(title, f"{hint_tag} {raw_desc}")
                 if hint_tag in ("Walk-In Jobs", "Internships", "Diploma Jobs") and hint_tag not in special:
                     special.append(hint_tag)
                 city = "India"
@@ -323,13 +328,14 @@ def fetch_rss_queries():
                     if c.lower() in title.lower():
                         city = c
                         break
+                source_label = hint_tag if hint_tag in ("Naukri", "LinkedIn") else "Public Feed"
                 jobs.append({
                     "id": f"rss-{abs(hash(link)) % 1000000}",
                     "title": title.split(" - ")[0][:110],
                     "company": title.split(" - ")[-1][:40] if " - " in title else "Hiring News",
                     "group": group,
                     "category": category,
-                    "source": "Public Feed",
+                    "source": source_label,
                     "isDirect": False,
                     "location": city,
                     "mode": mode,
@@ -341,10 +347,10 @@ def fetch_rss_queries():
                     "special": special,
                     "applyUrl": link,
                     "skills": [category],
-                    "hrEmail": "",
-                    "hrPhone": "",
+                    "hrEmail": email,
+                    "hrPhone": phone,
                     "scamFlag": scam_flag,
-                    "desc": f"Latest update discovered via public feed ({hint_tag}). Verify employer details before applying."
+                    "desc": raw_desc[:240] or f"Latest update discovered via {source_label} ({hint_tag}). Verify employer details before applying."
                 })
         except Exception as e:
             print("RSS error:", q, e)
