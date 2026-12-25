@@ -164,7 +164,45 @@ def fetch_arbeitnow():
     try:
         data = json.loads(fetch_url("https://www.arbeitnow.com/api/job-board-api"))
         for idx, j in enumerate(data.get("data", [])[:150]):
-            title = j.get("title", "").strip()
+            title = (j.get("title") or "").strip()
+            company = (j.get("company_name") or "Employer").strip()
+            raw_desc = strip_html(j.get("description", ""))
+            email, phone = extract_contact(raw_desc)
+            desc = raw_desc[:260]
+            tags = j.get("tags") or []
+            group, category, special, min_exp, exp_label, scam_flag = classify_job(title, desc, " ".join(tags))
+            is_remote = bool(j.get("remote"))
+            if is_remote and "Work From Home" not in special:
+                special.append("Work From Home")
+            job_types = j.get("job_types") or []
+            j_type = job_types[0] if isinstance(job_types, list) and job_types else "Full-time"
+            jobs.append({
+                "id": f"arb-{idx}-{re.sub(r'[^a-z0-9]', '', title.lower())[:12]}",
+                "title": title,
+                "company": company,
+                "group": group,
+                "category": category,
+                "source": "Arbeitnow",
+                "isDirect": False,
+                "location": j.get("location") or ("Remote" if is_remote else "Europe / Remote"),
+                "mode": "Remote" if is_remote else "On-site",
+                "type": j_type,
+                "salary": "Not disclosed",
+                "minExp": min_exp,
+                "expLabel": exp_label,
+                "daysAgo": 1,
+                "special": special,
+                "applyUrl": j.get("url") or "#",
+                "skills": tags[:5] if tags else [category],
+                "hrEmail": email,
+                "hrPhone": phone,
+                "scamFlag": scam_flag,
+                "desc": desc or "Apply directly on the linked career page."
+            })
+    except Exception as e:
+        print("Arbeitnow error:", e)
+    return jobs
+
 def fetch_jobicy():
     jobs = []
     try:
